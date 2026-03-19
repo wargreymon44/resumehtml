@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phanupong Kitrubngrueangmanee - Full Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1.5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+        }
+
+        .profile-image {
+            width: 12rem;
+            height: 12rem;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 1.875rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: #374151;
+            margin-bottom: 2rem;
+            max-width: 48rem;
+        }
+
+        .cta-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #111827;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1f2937;
+        }
+
+        .btn-linkedin {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-linkedin:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-contact {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        .btn-contact:hover {
+            background-color: #15803d;
+        }
+
+        .btn-outline {
+            border: 2px solid #111827;
+            color: #111827;
+            background-color: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: #f3f4f6;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 5rem 1.5rem;
+            background-color: #f9fafb;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .skill-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.375rem 0.75rem;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 5rem 1.5rem;
+        }
+
+        .projects-intro {
+            text-align: center;
+            color: #4b5563;
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .project-list {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .role-badge {
+            padding: 0.25rem 0.75rem;
+            background-color: #dbeafe;
+            color: #1e40af;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+        }
+
+        .project-description {
+            color: #374151;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            margin-bottom: 1rem;
+        }
+
+        .tech-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.25rem 0.75rem;
+            background-color: #111827;
+            color: white;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .project-details {
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        .detail-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-text {
+            color: #374151;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-demo {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-demo:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Education Section */
+        .education {
+            padding: 5rem 1.5rem;
+            background-color: #f9fafb;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .education-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .education-icon {
+            width: 3rem;
+            height: 3rem;
+            background-color: #dbeafe;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .education-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-degree {
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-status {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.125rem;
+            color: #374151;
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.5rem;
+            background-color: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .contact-value {
+            font-size: 1.125rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 1.5rem;
+            background-color: #111827;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: row;
+            }
+
+            .hero-text {
+                text-align: left;
+            }
+
+            .cta-links {
+                justify-content: flex-start;
+            }
+
+            .profile-image {
+                width: 14rem;
+                height: 14rem;
+            }
+
+            h1 {
+                font-size: 3.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%234b5563' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='80' fill='white'%3EPK%3C/text%3E%3C/svg%3E" alt="Profile" class="profile-image">
+            
+            <div class="hero-text">
+                <h1>Phanupong Kitrubngrueangmanee</h1>
+                <h2>Full Stack Developer</h2>
+                <p>Passionate developer with expertise in building scalable web applications. Focused on creating efficient, user-centric solutions using modern technologies and best practices.</p>
+                
+                <div class="cta-links">
+                    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <span>⚡</span> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+                        <span>💼</span> LinkedIn
+                    </a>
+                    <a href="#contact" class="btn btn-contact">
+                        <span>✉️</span> Contact
+                    </a>
+                    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        <span>📄</span> Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">Redux</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Backend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">RESTful APIs</span>
+                        <span class="skill-tag">GraphQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Database</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Redis</span>
+                        <span class="skill-tag">Supabase</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Tools & Others</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Jest</span>
+                        <span class="skill-tag">Agile/Scrum</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <p class="projects-intro">A selection of projects demonstrating practical problem-solving, technical expertise, and measurable impact.</p>
+            
+            <div class="project-list">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>E-Commerce Platform</h3>
+                        <span class="role-badge">Full Stack Developer</span>
+                    </div>
+                    <p class="project-description">Full-stack e-commerce application with real-time inventory management, payment processing, and admin dashboard.</p>
+                    
+                    <div class="tech-stack">
+                        <div class="tech-label">Tech Stack</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Stripe</span>
+                            <span class="tech-tag">AWS</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Problem</div>
+                            <div class="detail-text">Local retailers needed an affordable, scalable online presence with integrated payment and inventory systems.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Result & Impact</div>
+                            <div class="detail-text">Increased online sales by 150% in first quarter. Reduced inventory errors by 80% through automated tracking.</div>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/ecommerce-platform" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                            <span>⚡</span> View Code
+                        </a>
+                        <a href="https://demo-ecommerce.example.com" target="_blank" rel="noopener noreferrer" class="btn btn-demo btn-small">
+                            <span>🔗</span> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Task Management System</h3>
+                        <span class="role-badge">Lead Developer</span>
+                    </div>
+                    <p class="project-description">Collaborative project management tool with real-time updates, team analytics, and customizable workflows.</p>
+                    
+                    <div class="tech-stack">
+                        <div class="tech-label">Tech Stack</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Supabase</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Problem</div>
+                            <div class="detail-text">Teams struggled with fragmented communication and lack of visibility into project progress across departments.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Result & Impact</div>
+                            <div class="detail-text">Improved team productivity by 40%. Adopted by 5 departments with 200+ active users within 3 months.</div>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/task-manager" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                            <span>⚡</span> View Code
+                        </a>
+                        <a href="https://demo-taskmanager.example.com" target="_blank" rel="noopener noreferrer" class="btn btn-demo btn-small">
+                            <span>🔗</span> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Real-Time Analytics Dashboard</h3>
+                        <span class="role-badge">Frontend Developer</span>
+                    </div>
+                    <p class="project-description">Data visualization platform for monitoring business KPIs with customizable widgets and automated reporting.</p>
+                    
+                    <div class="tech-stack">
+                        <div class="tech-label">Tech Stack</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">WebSocket</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Problem</div>
+                            <div class="detail-text">Executives needed instant access to business metrics without waiting for weekly reports or manual data compilation.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Result & Impact</div>
+                            <div class="detail-text">Reduced reporting time from 2 days to real-time. Enabled data-driven decisions that improved response time by 60%.</div>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/analytics-dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                            <span>⚡</span> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Learning Management Platform</h3>
+                        <span class="role-badge">Full Stack Developer</span>
+                    </div>
+                    <p class="project-description">Educational platform with video courses, interactive quizzes, progress tracking, and certificate generation.</p>
+                    
+                    <div class="tech-stack">
+                        <div class="tech-label">Tech Stack</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">AWS S3</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Problem</div>
+                            <div class="detail-text">Educational institution needed scalable platform to deliver online courses to 10,000+ students simultaneously.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Result & Impact</div>
+                            <div class="detail-text">Successfully handled 12,000 concurrent users. Achieved 95% student satisfaction rate and 85% course completion.</div>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/learning-platform" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                            <span>⚡</span> View Code
+                        </a>
+                        <a href="https://demo-learning.example.com" target="_blank" rel="noopener noreferrer" class="btn btn-demo btn-small">
+                            <span>🔗</span> Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="education-icon">
+                        <span style="font-size: 1.5rem;">🎓</span>
+                    </div>
+                    <div class="education-content">
+                        <h3>University Name</h3>
+                        <p class="education-degree">Bachelor of Science in Computer Science</p>
+                        <p class="education-status">Graduated May 2022</p>
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <div class="education-icon">
+                        <span style="font-size: 1.5rem;">🏆</span>
+                    </div>
+                    <div class="education-content">
+                        <h3>Full Stack Web Development Bootcamp</h3>
+                        <p class="education-degree">Certificate of Completion</p>
+                        <p class="education-status">Completed August 2021</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-intro">I'm currently open to new opportunities. Whether you have a question or just want to say hi, feel free to reach out!</p>
+            
+            <div class="contact-grid">
+                <a href="mailto:your.email@example.com" class="contact-card">
+                    <span class="contact-icon">✉️</span>
+                    <div class="contact-info">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">your.email@example.com</div>
+                    </div>
+                </a>
+
+                <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-icon">💼</span>
+                    <div class="contact-info">
+                        <div class="contact-label">LinkedIn</div>
+                        <div class="contact-value">linkedin.com/in/yourprofile</div>
+                    </div>
+                </a>
+
+                <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-icon">⚡</span>
+                    <div class="contact-info">
+                        <div class="contact-label">GitHub</div>
+                        <div class="contact-value">github.com/yourusername</div>
+                    </div>
+                </a>
+
+                <div class="contact-card">
+                    <span class="contact-icon">📍</span>
+                    <div class="contact-info">
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">City, Country</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="mailto:your.email@example.com" class="btn btn-linkedin" style="padding: 1rem 2rem; font-size: 1.125rem;">
+                Send Message
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Phanupong Kitrubngrueangmanee. Built with HTML and CSS.</p>
+        </div>
+    </footer>
+</body>
+</html>
